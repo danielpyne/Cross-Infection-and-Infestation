@@ -1,10 +1,8 @@
-# Cross‑Infection & Infestation — Technical Clinical Infographic (v3)
+# Cross‑Infection & Infestation — Interactive Infographic (No Images)
 
-**What’s new**
-- Technical, clinical **inline SVG illustrations** for bacteria, viruses, fungi, infestations, and tools.
-- **Subtle motion** (drift, pulse, shimmer, scan) — tasteful and non‑distracting.
-- **Ambient UI sounds** using the Web Audio API (gentle click + chime).
-- Brand‑aligned styling (Alta‑Regular headings, Perpetua body, pastel cards, black text).
+**What’s different?**
+- Absolutely **no external images**. All visuals are **pure CSS** shapes & animations for maximum reliability.
+- Brand‑aligned: Alta‑Regular headings (titles), Perpetua body, black text, pastel background cards, subtle page pattern.
 
 **Interactivity**
 Tabs, flip‑cards, tooltips, accordion scenarios, **Service Continuation Matrix**, persistent **Hygiene Checklist** with progress bar, and a quick quiz.
@@ -12,8 +10,4 @@ Tabs, flip‑cards, tooltips, accordion scenarios, **Service Continuation Matrix
 **Publish to GitHub Pages**
 1. Create a repo and upload `index.html` + this README.
 2. Settings → Pages → Source: *Deploy from a branch*, Branch: `main`, Folder: `/ (root)`.
-3. Use `https://USERNAME.github.io/REPO/` to embed in Genially.
-
-**Notes**
-- Sounds are subtle and only play after a user gesture (tab/click/checkbox), so they work in most browsers.
-- All images are embedded — no external assets to break.
+3. Use the Pages URL to embed in Genially.

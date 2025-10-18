@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cross‑Infection & Infestation — Technical Clinical Infographic (v3)</title>
+<title>Cross‑Infection & Infestation — Interactive Infographic (No Images)</title>
 <style>
   :root{
     --fg:#0b0b0c; --bg:#ffffff; --muted:#4b4e53; --border:#dcdcdc;
@@ -16,7 +16,7 @@
     background-image:
       radial-gradient(900px 600px at 18% 18%, rgba(0,0,0,.05), transparent 60%),
       radial-gradient(900px 600px at 82% 82%, rgba(0,0,0,.04), transparent 55%),
-      repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 1px, transparent 16px);
+      repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 1px, transparent 1px 16px);
     opacity:.55;}
   .wrap{position:relative; z-index:1; width:min(1140px,100%); margin:0 auto;
     padding:clamp(14px,2.5vw,28px); display:grid; gap:var(--gap);}
@@ -31,8 +31,48 @@
         transition:transform .25s, box-shadow .25s;}
   .card:hover{transform:translateY(-4px); box-shadow:0 10px 20px rgba(0,0,0,.08);}
   .card.p2{background:var(--p2);} .card.p3{background:var(--p3);} .card.p4{background:var(--p4);} .card.p5{background:var(--p5);} .card.p6{background:var(--p6);}
-  .imgwrap{width:100%; height:180px; border-radius:12px; border:1px solid var(--border); background:#fff; margin-bottom:8px; overflow:hidden;}
-  .svgimg{width:100%; height:100%; display:block;}
+
+  /* No-image "figure" blocks built with CSS only */
+  .figure{height:170px; border-radius:12px; border:1px solid var(--border); background:#fff; margin-bottom:8px; position:relative; overflow:hidden;}
+  .fig-grid::before{content:""; position:absolute; inset:0;
+    background-image: linear-gradient(to right, rgba(0,0,0,.08) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(0,0,0,.08) 1px, transparent 1px);
+    background-size: 20px 20px;}
+  /* Bacteria shapes */
+  .bac-cocci, .bac-rod{position:absolute; background:#0b0b0c;}
+  .bac-cocci{width:10px; height:10px; border-radius:50%; opacity:.9; animation: drift 5s ease-in-out infinite;}
+  .bac-rod{width:56px; height:12px; border-radius:6px; opacity:.9; animation: drift 7s ease-in-out infinite;}
+  /* Virus shape */
+  .virus{position:absolute; width:90px; height:90px; left:60%; top:45%; transform:translate(-50%,-50%);}
+  .virus::before{content:""; position:absolute; inset:0; border:2px solid #0b0b0c; clip-path: polygon(50% 0%, 84% 25%, 84% 75%, 50% 100%, 16% 75%, 16% 25%); animation: pulse 4s ease-in-out infinite;}
+  .virus::after{content:""; position:absolute; left:50%; top:50%; width:16px; height:16px; transform:translate(-50%,-50%); background:#0b0b0c; border-radius:50%;}
+  /* Fungal hyphae */
+  .hypha{position:absolute; width:2px; background:#0b0b0c; opacity:.9; transform-origin:left top; animation: shimmer 3.5s ease-in-out infinite;}
+  .spore{position:absolute; width:8px; height:8px; background:#0b0b0c; border-radius:50%; opacity:.9; animation: shimmer 3.5s ease-in-out infinite;}
+  /* Lice silhouette */
+  .louse{position:absolute; left:50%; top:50%; width:80px; height:110px; transform:translate(-50%,-50%);}
+  .louse::before, .louse::after{content:""; position:absolute; left:50%; transform:translateX(-50%); background:#0b0b0c;}
+  .louse::before{top:10px; width:44px; height:30px; border-radius:50%;}
+  .louse::after{top:40px; width:60px; height:50px; border-radius:50% / 60%; box-shadow:
+      -28px 36px 0 0 #0b0b0c, 28px 36px 0 0 #0b0b0c; /* simple legs */
+  }
+  .magnifier{position:absolute; width:90px; height:90px; border:3px solid #0b0b0c; border-radius:50%; left:10%; top:20%; animation: wander 12s linear infinite alternate;}
+  .magnifier::after{content:""; position:absolute; width:36px; height:4px; background:#0b0b0c; bottom:-16px; left:60%; border-radius:2px;}
+
+  /* Tools (comb/scissors/clippers) via CSS */
+  .tools{position:absolute; inset:0;}
+  .comb{position:absolute; left:40px; top:50px; width:220px; height:32px; border-radius:6px; background: linear-gradient(90deg,#f7f7f7,#dcdcdc,#f7f7f7); border:2px solid #0b0b0c;}
+  .comb .tooth{position:absolute; width:2px; height:32px; background:#0b0b0c; top:0; opacity:.85; animation: shimmer 4s ease-in-out infinite;}
+  .scissor-ring{position:absolute; border:2px solid #0b0b0c; border-radius:50%;}
+  .scissor-ring.r1{left:320px; top:90px; width:34px; height:34px;}
+  .scissor-ring.r2{left:360px; top:76px; width:34px; height:34px;}
+  .blade{position:absolute; height:2px; background:#0b0b0c;}
+  .blade.b1{left:337px; top:108px; width:120px; transform:rotate(22deg);}
+  .blade.b2{left:372px; top:98px; width:120px; transform:rotate(-18deg);}
+  .clipper{position:absolute; left:500px; top:140px; width:90px; height:46px; border-radius:8px; border:2px solid #0b0b0c; background: linear-gradient(90deg,#f7f7f7,#dcdcdc,#f7f7f7);}
+  .clipper::before{content:""; position:absolute; top:-10px; left:0; right:0; height:10px; background:#0b0b0c; border-radius:4px 4px 0 0;}
+
+  /* UI bits */
   .tip{border:1px dashed rgba(0,0,0,.28); border-radius:999px; padding:2px 8px; font-size:12px; cursor:help;}
   .tooltip{position:fixed; z-index:3; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:13px; box-shadow:0 6px 18px rgba(0,0,0,.12); max-width:280px; display:none;}
   .row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
@@ -55,11 +95,11 @@
   .quiz button{font:inherit; background:#111; color:#fff; border:0; border-radius:12px; padding:8px 12px; cursor:pointer; margin-right:8px; margin-top:8px;}
   .result{margin-top:8px; font-weight:bold;} footer{text-align:center; font-size:12px; opacity:.7; margin-top:10px;}
 
-  /* SVG animation helpers */
+  /* Animations */
   @keyframes drift { from { transform: translate(0,0); } 50% { transform: translate(4px,-3px); } to { transform: translate(0,0);} }
   @keyframes pulse { 0%,100% { transform: scale(1); opacity:.85;} 50% { transform: scale(1.04); opacity:1;} }
   @keyframes shimmer { from { opacity:.35;} 50%{ opacity:.65;} to { opacity:.35;} }
-  @keyframes scan { from { transform: translateX(-100%);} to { transform: translateX(100%);} }
+  @keyframes wander { from { transform: translate(0,0);} to { transform: translate(140px,60px);} }
 </style>
 </head>
 <body>
@@ -67,7 +107,7 @@
 <div class="wrap">
   <header>
     <h1>Cross‑Infection & Infestation in Hairdressing/Barbering</h1>
-    <p class="muted">Technical clinical illustrations with subtle motion and ambient UI sounds. Identify types, understand spread routes, prevent risks, and know when to stop a service. Brand‑aligned: Alta‑Regular headings, Perpetua body, muted pastel cards, all black text.</p>
+    <p class="muted">No external images used. All visuals are **pure CSS** shapes and animations for maximum reliability across GitHub Pages and Genially. Brand‑aligned: Alta‑Regular headings, Perpetua body, muted pastel cards, all black text.</p>
   </header>
 
   <section class="panel">
@@ -84,32 +124,13 @@
           <div class="card p1 flip">
             <div class="flip-inner">
               <div class="front">
-                <div class="imgwrap">
-                  <!-- Technical bacteria: rods & cocci under grid with drift -->
-                  <svg class="svgimg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Bacteria illustration">
-                    <defs>
-                      <pattern id="gridB" width="20" height="20" patternUnits="userSpaceOnUse">
-                        <path d="M20 0H0V20" fill="none" stroke="#0b0b0c" stroke-opacity=".08"/>
-                      </pattern>
-                      <radialGradient id="bgB" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#e7f2ff"/><stop offset="100%" stop-color="#cfe2f3"/></radialGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#bgB)"/>
-                    <rect width="100%" height="100%" fill="url(#gridB)"/>
-                    <g fill="#0b0b0c" opacity=".85">
-                      <!-- cocci -->
-                      <g style="animation:drift 5s ease-in-out infinite;">
-                        <circle cx="150" cy="140" r="7"/><circle cx="165" cy="140" r="7"/><circle cx="180" cy="140" r="7"/>
-                      </g>
-                      <!-- bacilli (rods) -->
-                      <g style="animation:drift 7s ease-in-out infinite;">
-                        <rect x="280" y="100" width="54" height="12" rx="6"/>
-                        <rect x="305" y="170" width="58" height="12" rx="6"/>
-                        <rect x="450" y="220" width="62" height="12" rx="6"/>
-                      </g>
-                    </g>
-                    <!-- scanning bar -->
-                    <rect x="-100" y="0" width="120" height="360" fill="#ffffff" opacity=".15" style="animation:scan 6s linear infinite;"></rect>
-                  </svg>
+                <div class="figure fig-grid">
+                  <div class="bac-cocci" style="left:120px; top:60px;"></div>
+                  <div class="bac-cocci" style="left:140px; top:60px;"></div>
+                  <div class="bac-cocci" style="left:160px; top:60px;"></div>
+                  <div class="bac-rod" style="left:260px; top:100px;"></div>
+                  <div class="bac-rod" style="left:300px; top:140px;"></div>
+                  <div class="bac-rod" style="left:420px; top:70px;"></div>
                 </div>
                 <h3>Impetigo / Folliculitis</h3>
                 <p>Spread via contaminated tools, towels, or contact with broken skin.</p>
@@ -145,29 +166,8 @@
           <div class="card p2 flip">
             <div class="flip-inner">
               <div class="front">
-                <div class="imgwrap">
-                  <!-- Technical virus: capsids with pulse -->
-                  <svg class="svgimg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Virus illustration">
-                    <defs>
-                      <radialGradient id="bgV" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#fff3d9"/><stop offset="100%" stop-color="#ffe2a9"/></radialGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#bgV)"/>
-                    <g fill="none" stroke="#0b0b0c" stroke-width="2" stroke-opacity=".9">
-                      <g style="animation:pulse 4s ease-in-out infinite;">
-                        <polygon points="200,120 230,140 230,180 200,200 170,180 170,140" fill="none"/>
-                        <circle cx="200" cy="160" r="10" fill="#0b0b0c"/>
-                      </g>
-                      <g style="animation:pulse 5s ease-in-out infinite; animation-delay: .6s;">
-                        <polygon points="380,180 405,195 405,225 380,240 355,225 355,195"/>
-                        <circle cx="380" cy="210" r="10" fill="#0b0b0c"/>
-                      </g>
-                      <!-- orbiters -->
-                      <g opacity=".6">
-                        <circle cx="120" cy="240" r="6"/><circle cx="500" cy="120" r="5"/>
-                        <circle cx="460" cy="80" r="4"/><circle cx="520" cy="260" r="6"/>
-                      </g>
-                    </g>
-                  </svg>
+                <div class="figure">
+                  <div class="virus"></div>
                 </div>
                 <h3>Herpes Simplex / Warts</h3>
                 <p>Spread by close contact, fluids, or broken skin.</p>
@@ -203,21 +203,13 @@
           <div class="card p3 flip">
             <div class="flip-inner">
               <div class="front">
-                <div class="imgwrap">
-                  <!-- Technical fungus: hyphae & spores with shimmer -->
-                  <svg class="svgimg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Fungal illustration">
-                    <defs><radialGradient id="bgF" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#f2e9ff"/><stop offset="100%" stop-color="#e1d1ff"/></radialGradient></defs>
-                    <rect width="100%" height="100%" fill="url(#bgF)"/>
-                    <g stroke="#0b0b0c" stroke-width="3" stroke-opacity=".9" fill="none">
-                      <path d="M80 260 C140 210, 180 220, 240 180" />
-                      <path d="M240 180 C300 140, 360 160, 420 120" />
-                      <path d="M240 180 C260 210, 300 230, 340 240" />
-                    </g>
-                    <g fill="#0b0b0c" opacity=".9" style="animation:shimmer 3.5s ease-in-out infinite;">
-                      <circle cx="240" cy="180" r="6"/><circle cx="260" cy="170" r="5"/><circle cx="280" cy="160" r="5"/>
-                      <circle cx="300" cy="150" r="4"/><circle cx="320" cy="145" r="4"/>
-                    </g>
-                  </svg>
+                <div class="figure">
+                  <div class="hypha" style="left:90px; top:120px; height:70px;"></div>
+                  <div class="hypha" style="left:140px; top:100px; height:100px; transform:rotate(-18deg);"></div>
+                  <div class="hypha" style="left:200px; top:80px; height:120px; transform:rotate(12deg);"></div>
+                  <div class="spore" style="left:240px; top:90px;"></div>
+                  <div class="spore" style="left:260px; top:110px;"></div>
+                  <div class="spore" style="left:280px; top:130px;"></div>
                 </div>
                 <h3>Ringworm (Tinea capitis)</h3>
                 <p>Highly contagious; spreads via shared combs/brushes and poor disinfection.</p>
@@ -253,41 +245,9 @@
           <div class="card p4 flip">
             <div class="flip-inner">
               <div class="front">
-                <div class="imgwrap">
-                  <!-- Technical infestation: louse + moving magnifier -->
-                  <svg class="svgimg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Head lice illustration">
-                    <defs><radialGradient id="bgL" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#eaf7f1"/><stop offset="100%" stop-color="#d4eddc"/></radialGradient></defs>
-                    <rect width="100%" height="100%" fill="url(#bgL)"/>
-                    <!-- louse silhouette -->
-                    <g fill="#0b0b0c" opacity=".9">
-                      <ellipse cx="320" cy="180" rx="30" ry="40"/>
-                      <ellipse cx="320" cy="135" rx="22" ry="18"/>
-                      <ellipse cx="320" cy="220" rx="18" ry="12"/>
-                      <path d="M290 190 c-20 0 -30 20 -20 30" fill="none" stroke="#0b0b0c" stroke-width="4"/>
-                      <path d="M350 190 c20 0 30 20 20 30" fill="none" stroke="#0b0b0c" stroke-width="4"/>
-                    </g>
-                    <!-- moving magnifier -->
-                    <g>
-                      <circle id="mag" cx="120" cy="120" r="40" fill="none" stroke="#0b0b0c" stroke-width="3"/>
-                      <line x1="150" y1="150" x2="180" y2="180" stroke="#0b0b0c" stroke-width="3"/>
-                    </g>
-                    <script><![CDATA[
-                      (function(){
-                        const svg=document.currentScript.parentNode.ownerSVGElement;
-                        const mag=svg.getElementById('mag');
-                        let t=0;
-                        function tick(){
-                          t+=0.02;
-                          const x=120+Math.cos(t)*180;
-                          const y=120+Math.sin(t*0.8)*90;
-                          mag.setAttribute('cx', x.toFixed(1));
-                          mag.setAttribute('cy', y.toFixed(1));
-                          requestAnimationFrame(tick);
-                        }
-                        requestAnimationFrame(tick);
-                      })();
-                    ]]></script>
-                  </svg>
+                <div class="figure">
+                  <div class="louse"></div>
+                  <div class="magnifier"></div>
                 </div>
                 <h3>Head Lice / Scabies</h3>
                 <p>Spread via head‑to‑head contact or contaminated fabrics.</p>
@@ -325,52 +285,37 @@
       <h2>Prevention Zone</h2>
       <div class="cards">
         <div class="card p1">
-          <div class="imgwrap">
-            <!-- Technical tools: combs/scissors/clippers with shimmer -->
-            <svg class="svgimg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Salon tools">
-              <defs>
-                <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#f7f7f7"/><stop offset="50%" stop-color="#dcdcdc"/><stop offset="100%" stop-color="#f7f7f7"/>
-                </linearGradient>
-              </defs>
-              <rect width="100%" height="100%" fill="#ffffff"/>
-              <g stroke="#0b0b0c" stroke-width="3" fill="none">
-                <!-- comb -->
-                <rect x="60" y="100" width="220" height="30" rx="6" fill="url(#chrome)"/>
-                <g>
-                  <!-- teeth -->
-                  <g style="animation:shimmer 4s ease-in-out infinite;">
-                    <rect x='70' y='100' width='2' height='30'/>
-<rect x='80' y='100' width='2' height='30'/>
-<rect x='90' y='100' width='2' height='30'/>
-<rect x='100' y='100' width='2' height='30'/>
-<rect x='110' y='100' width='2' height='30'/>
-<rect x='120' y='100' width='2' height='30'/>
-<rect x='130' y='100' width='2' height='30'/>
-<rect x='140' y='100' width='2' height='30'/>
-<rect x='150' y='100' width='2' height='30'/>
-<rect x='160' y='100' width='2' height='30'/>
-<rect x='170' y='100' width='2' height='30'/>
-<rect x='180' y='100' width='2' height='30'/>
-<rect x='190' y='100' width='2' height='30'/>
-<rect x='200' y='100' width='2' height='30'/>
-<rect x='210' y='100' width='2' height='30'/>
-<rect x='220' y='100' width='2' height='30'/>
-<rect x='230' y='100' width='2' height='30'/>
-<rect x='240' y='100' width='2' height='30'/>
-<rect x='250' y='100' width='2' height='30'/>
-<rect x='260' y='100' width='2' height='30'/>
-                  </g>
-                </g>
-                <!-- scissors -->
-                <circle cx="360" cy="170" r="18"/><circle cx="395" cy="155" r="18"/>
-                <line x1="360" y1="170" x2="440" y2="210"/>
-                <line x1="395" y1="155" x2="470" y2="110"/>
-                <!-- clipper -->
-                <rect x="480" y="210" width="90" height="50" rx="8" fill="url(#chrome)"/>
-                <rect x="480" y="200" width="90" height="10" rx="4"/>
-              </g>
-            </svg>
+          <div class="figure">
+            <div class="tools">
+              <div class="comb">
+                <!-- teeth -->
+                <div class='tooth' style='left:10px;'></div>
+<div class='tooth' style='left:20px;'></div>
+<div class='tooth' style='left:30px;'></div>
+<div class='tooth' style='left:40px;'></div>
+<div class='tooth' style='left:50px;'></div>
+<div class='tooth' style='left:60px;'></div>
+<div class='tooth' style='left:70px;'></div>
+<div class='tooth' style='left:80px;'></div>
+<div class='tooth' style='left:90px;'></div>
+<div class='tooth' style='left:100px;'></div>
+<div class='tooth' style='left:110px;'></div>
+<div class='tooth' style='left:120px;'></div>
+<div class='tooth' style='left:130px;'></div>
+<div class='tooth' style='left:140px;'></div>
+<div class='tooth' style='left:150px;'></div>
+<div class='tooth' style='left:160px;'></div>
+<div class='tooth' style='left:170px;'></div>
+<div class='tooth' style='left:180px;'></div>
+<div class='tooth' style='left:190px;'></div>
+<div class='tooth' style='left:200px;'></div>
+              </div>
+              <div class="scissor-ring r1"></div>
+              <div class="scissor-ring r2"></div>
+              <div class="blade b1"></div>
+              <div class="blade b2"></div>
+              <div class="clipper"></div>
+            </div>
           </div>
           <h3>Combs/Brushes & Tools</h3>
           <p><span class="tip" data-tip="Immerse in disinfectant (per manufacturer) for recommended time; rinse & dry.">How to disinfect</span></p>
@@ -439,34 +384,18 @@
     <div class="result" id="q1"></div>
   </section>
 
-  <footer>Technical clinical illustrations · Subtle motion + UI sounds · Works on GitHub Pages & Genially</footer>
+  <footer>Pure CSS illustrations · No external images · Works on GitHub Pages & Genially</footer>
 </div>
 
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <script>
-  // --- Web Audio (subtle UI sounds) ---
-  let AC; function ctx(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); return AC; }
-  function beep(f=880, t=0.07, g=0.03){
-    const a=ctx(), o=a.createOscillator(), v=a.createGain();
-    o.frequency.value=f; o.type='sine'; v.gain.value=g; o.connect(v); v.connect(a.destination);
-    o.start(); o.stop(a.currentTime+t);
-  }
-  function chime(){
-    beep(660,0.05,0.025); setTimeout(()=>beep(990,0.06,0.02), 60);
-  }
-  function click(){
-    const a=ctx(), n=a.createBuffer(1, a.sampleRate*0.03, a.sampleRate); const d=n.getChannelData(0);
-    for(let i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*Math.exp(-i/400); }
-    const s=a.createBufferSource(); s.buffer=n; s.connect(a.destination); s.start();
-  }
-
   // Tabs
   document.querySelectorAll('.tab').forEach(t => {
     t.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      t.classList.add('active'); document.querySelector(t.dataset.target).classList.add('active'); click();
+      t.classList.add('active'); document.querySelector(t.dataset.target).classList.add('active');
     });
   });
   // Tooltips
@@ -482,7 +411,6 @@
     c.addEventListener('click',()=>{
       const i=states.indexOf(c.dataset.state); const n=(i+1)%states.length; c.dataset.state=states[n];
       c.querySelector('strong').textContent = states[n]==='go'?'✅ Go':(states[n]==='caution'?'⚠️ Caution':'❌ Stop');
-      click();
     });
   });
   // Checklist
@@ -495,7 +423,7 @@
     'Single‑use items never reused',
     'Stop service for visible infection/infestation'
   ];
-  const KEY='cross_inf_check_v3'; const list=document.getElementById('checklist'); const bar=document.getElementById('bar'); const prog=document.getElementById('progText');
+  const KEY='cross_inf_check_noimg_v1'; const list=document.getElementById('checklist'); const bar=document.getElementById('bar'); const prog=document.getElementById('progText');
   function render(){
     const saved=JSON.parse(localStorage.getItem(KEY)||'[]'); list.innerHTML='';
     ITEMS.forEach((t,i)=>{ const row=document.createElement('div'); row.className='check';
@@ -504,13 +432,13 @@
       const lab=document.createElement('label'); lab.htmlFor='c'+i; lab.textContent=t; row.appendChild(lab); list.appendChild(row); });
     update();
   }
-  function save(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')].map(b=>b.checked); localStorage.setItem(KEY, JSON.stringify(boxes)); update(); if(boxes.every(b=>b)) chime(); else click(); }
+  function save(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')].map(b=>b.checked); localStorage.setItem(KEY, JSON.stringify(boxes)); update(); }
   function update(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')]; const checked=boxes.filter(b=>b.checked).length; const pct=Math.round((checked/boxes.length)*100); bar.style.width=pct+'%'; prog.textContent=pct+'% complete'; }
   render();
   // Quiz
   document.querySelectorAll('.quiz button').forEach(btn=>{ btn.addEventListener('click',()=>{ const out=document.getElementById('q1');
-    if(btn.dataset.ans==='correct'){ out.textContent='✅ Correct — Stop, advise medical treatment, disinfect & document.'; out.style.color='#0b0b0c'; chime(); }
-    else{ out.textContent='❌ Not quite — Ringworm is contagious. Stop service and advise treatment.'; out.style.color='#0b0b0c'; click(); } });
+    if(btn.dataset.ans==='correct'){ out.textContent='✅ Correct — Stop, advise medical treatment, disinfect & document.'; out.style.color='#0b0b0c'; }
+    else{ out.textContent='❌ Not quite — Ringworm is contagious. Stop service and advise treatment.'; out.style.color='#0b0b0c'; } });
   });
 </script>
 </body>
